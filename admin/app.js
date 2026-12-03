@@ -130,6 +130,24 @@ function startLogin(mode) {
   }
 }
 
+/* ---- הרשאת הגיליונות ----
+   במסך ההסכמה של גוגל ההרשאה לגיליונות היא תיבת סימון. מי שממשיך בלי לסמן אותה מקבל אישור תקין
+   שמזהה אותו — אבל גוגל דוחה כל קריאה לגיליון ב-403. לכן בודקים את רשימת ההרשאות שבאישור. */
+const SHEETS_SCOPE = 'https://www.googleapis.com/auth/spreadsheets';
+const NO_SHEETS_MSG = 'הכניסה הצליחה, אבל בלי הרשאה לגיליון. לחצי שוב על כניסה, ובמסך של Google סמני את התיבה של Google Sheets (או "בחר הכל") לפני "המשך".';
+// רשימת הרשאות ריקה = לא ידוע (לא חוסמים על סמך ניחוש).
+function hasSheetsScope(scopeStr) {
+  if (!scopeStr) return true;
+  return String(scopeStr).split(/\s+/).indexOf(SHEETS_SCOPE) !== -1;
+}
+// אחרי כניסה בלי ההרשאה — הכניסה הבאה מציגה שוב את מסך ההסכמה עם התיבות.
+function setForceConsent(on) {
+  try { if (on) sessionStorage.setItem('carmel_force_consent', '1'); else sessionStorage.removeItem('carmel_force_consent'); } catch(e){}
+}
+function forceConsent() {
+  try { return sessionStorage.getItem('carmel_force_consent') === '1'; } catch(e){ return false; }
+}
+
 function randomState() {
   try {
     const a = new Uint8Array(16);
@@ -148,7 +166,7 @@ function startDirectLogin() {
     response_type: 'token',
     scope: SCOPES,
     state: state,
-    prompt: 'select_account',
+    prompt: forceConsent() ? 'consent' : 'select_account',
     include_granted_scopes: 'true'
   });
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q.toString());
@@ -176,15 +194,17 @@ async function finishDirectLogin(ret) {
       : 'הכניסה לא הושלמה — נסו שוב. (' + ret.error + ')');
     return false;
   }
+  let grantedScope = '';
   try {
     // מוודאים מול גוגל שהאישור הונפק לאפליקציה הזו ולא לאפליקציה אחרת.
     const ti = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(ret.access_token)).then(r => r.json());
     if (!ti || ti.aud !== CLIENT_ID) { showLoginError('הכניסה לא הושלמה — נסו שוב. (aud)'); return false; }
+    grantedScope = ti.scope || '';
   } catch(e) {
     showLoginError('שגיאה באימות הכניסה: ' + e.message);
     return false;
   }
-  await handleToken({access_token: ret.access_token, expires_in: ret.expires_in}, 'direct');
+  await handleToken({access_token: ret.access_token, expires_in: ret.expires_in, scope: grantedScope}, 'direct');
   return !!user;
 }
 
@@ -234,6 +254,16 @@ async function handleToken(resp, via) {
     showLoginError('שגיאה: ' + resp.error + ' - ' + (resp.error_description||''));
     return;
   }
+  // כניסה שהצליחה אבל בלי תיבת הסימון של הגיליונות: בלי העצירה הזו נכנסים לדשבורד וכל סנכרון נכשל ב-403 (03.12.2026).
+  if (!hasSheetsScope(resp.scope)) {
+    console.warn('[Carmel] token without sheets scope');
+    setForceConsent(true);
+    if (_tokenRefreshResolve) { const r=_tokenRefreshResolve; _tokenRefreshResolve=null; r(false); setTimeout(setSyncNoAccess, 0); return; }
+    if (_appShown) { setSyncNoAccess(); return; }
+    showLoginError(NO_SHEETS_MSG);
+    return;
+  }
+  setForceConsent(false);
   accessToken = resp.access_token;
   // Fetch user info using the token
   try {
@@ -304,7 +334,8 @@ async function showApp() {
   } catch (e) {
     console.error('Sync error', e);
     // התחברות שפגה מקבלת כפתור התחברות (נקבע ב-syncAll) — לא דורסים אותו ב"אופליין".
-    if (!((e && e.message === 'token_expired') || syncErrCode(e) === 401)) setSync('err', 'אופליין - נטען מהמטמון');
+    if (syncErrCode(e) === 403) setSyncNoAccess();   // גם כשה-403 הגיע עוד לפני הסנכרון (בדיקת הלשוניות)
+    else if (!((e && e.message === 'token_expired') || syncErrCode(e) === 401)) setSync('err', 'אופליין - נטען מהמטמון');
     renderAll();
   }
 }
@@ -538,6 +569,19 @@ function setSyncRelogin() {
   el.onclick = reloginFromSync;
 }
 
+// גוגל זיהה את המשתמש אבל דחה את הגישה לגיליון (403): כמעט תמיד כניסה בלי תיבת הסימון של הגיליונות.
+// התג הופך לכפתור שמתחבר מחדש עם מסך ההסכמה, במקום "שגיאת סנכרון (403)" שלא אומרת מה לעשות.
+function setSyncNoAccess() {
+  setSync('err', 'אין הרשאה לגיליון — לחצי כאן');
+  const el = document.getElementById('syncStatus');
+  el.style.cursor = 'pointer';
+  el.onclick = () => {
+    setForceConsent(true);
+    alert('הכניסה נעשתה בלי הרשאה לגיליון.\nעכשיו ייפתח מסך של Google — סמני בו את התיבה של Google Sheets (או "בחר הכל") ורק אז לחצי "המשך".');
+    reloginFromSync();
+  };
+}
+
 async function reloginFromSync() {
   // טלפון (כניסה ישירה): הולכים לגוגל וחוזרים לדשבורד באותה לשונית. מה שלא נשמר לגיליון כבר קיבל התראה בזמן אמת.
   if (loginMode() === 'direct' || !tokenClient) { startLogin('direct'); return; }
@@ -545,11 +589,11 @@ async function reloginFromSync() {
   setSync('syncing', 'מתחבר...');
   const ok = await new Promise((resolve) => {
     _tokenRefreshResolve = resolve;
-    try { tokenClient.requestAccessToken({prompt: 'select_account'}); }
+    try { tokenClient.requestAccessToken({prompt: forceConsent() ? 'consent' : 'select_account'}); }
     catch (e) { _tokenRefreshResolve = null; resolve(false); return; }
     setTimeout(() => { if (_tokenRefreshResolve === resolve) { _tokenRefreshResolve = null; resolve(false); } }, 120000);
   });
-  if (!ok) { setSyncRelogin(); return; }
+  if (!ok) { if (forceConsent()) setSyncNoAccess(); else setSyncRelogin(); return; }
   try { await syncAll(); } catch (e) {}
 }
 
@@ -648,6 +692,8 @@ async function syncAll(_retried) {
         if (await ensureToken()) return syncAll(true);
       }
       setSyncRelogin();
+    } else if (code === 403) {
+      setSyncNoAccess();
     } else if (!code && typeof navigator !== 'undefined' && navigator.onLine === false) {
       setSync('err', 'אין אינטרנט — נסי שוב');
     } else {
