@@ -75,7 +75,6 @@
       ]
     },
     "closedDates": [
-      "2026-12-15",
       "2026-12-16",
       "2026-12-17"
     ],
@@ -119,18 +118,6 @@
       "url": "https://carmeldevries.co.il/#product-p-1796139214321-do0ep2"
     },
     {
-      "id": "p-1788288904350-0cs4hh",
-      "name": "חיתוכיות קורנפלקס שוקולד",
-      "description": "חיתוכיות פריכות ומפנקות משילוב מושלם של קורנפלקס ושוקולד איכותי – קראנצ׳יות, עשירות וממכרות, בדיוק ליד הקפה או כפינוק מתוק בכל רגע. ✨",
-      "price": 45,
-      "currency": "ILS",
-      "unit": "מארז של כ- 18 יח'.",
-      "kosher": "חלבי",
-      "availability": "in_stock",
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1788288904350-0cs4hh-9abe4c1782.jpg",
-      "url": "https://carmeldevries.co.il/#product-p-1788288904350-0cs4hh"
-    },
-    {
       "id": "p-1790096743847-0qcld4",
       "name": "עוגת גבינה פירורים",
       "description": "קרם גבינה עשיר ועדין על בסיס פריך, עם שכבה נדיבה של פירורי קראמבל זהובים מעל.",
@@ -155,6 +142,18 @@
       "url": "https://carmeldevries.co.il/#product-p-1793620038880-11tdf9"
     },
     {
+      "id": "maroc",
+      "name": "עוגיות מכונה מרוקאיות",
+      "description": "עוגיות נוסטלגיות פריכות ומוארכות בשילוב קוקוס ושומשום.",
+      "price": 45,
+      "currency": "ILS",
+      "unit": "מארז של כ-20 יח׳",
+      "kosher": "פרווה",
+      "availability": "in_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/maroc-cc18a777bb.jpg",
+      "url": "https://carmeldevries.co.il/#product-maroc"
+    },
+    {
       "id": "p-1781016873316-s1fivy",
       "name": "כדורי שוקולד קוקוס",
       "description": "כדורי שוקולד עשירים בכל טוב, מצופים בקוקוס.",
@@ -177,6 +176,18 @@
       "availability": "in_stock",
       "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1793828867445-2jeqnx-1c9371c1bb.jpg",
       "url": "https://carmeldevries.co.il/#product-p-1793828867445-2jeqnx"
+    },
+    {
+      "id": "p-1787078664355-v3d49z",
+      "name": "מושלגות שוקולד",
+      "description": "עוגיות שוקולד עשירות ורכות בפנים,מצופות שכבה נדיבה של אבקת סוכר שיוצרת את המראה המושלג והקסום.",
+      "price": 55,
+      "currency": "ILS",
+      "unit": "מארז של כ- 20 יח'.",
+      "kosher": "פרווה",
+      "availability": "in_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1787078664355-v3d49z-d2ce258362.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1787078664355-v3d49z"
     },
     {
       "id": "p-1779604656941-9uocgy",
@@ -319,16 +330,16 @@
       "url": "https://carmeldevries.co.il/#product-p-1790245752383-s6f7e8"
     },
     {
-      "id": "maroc",
-      "name": "עוגיות מכונה מרוקאיות",
-      "description": "עוגיות נוסטלגיות פריכות ומוארכות בשילוב קוקוס ושומשום.",
+      "id": "p-1788288904350-0cs4hh",
+      "name": "חיתוכיות קורנפלקס שוקולד",
+      "description": "חיתוכיות פריכות ומפנקות משילוב מושלם של קורנפלקס ושוקולד איכותי – קראנצ׳יות, עשירות וממכרות, בדיוק ליד הקפה או כפינוק מתוק בכל רגע. ✨",
       "price": 45,
       "currency": "ILS",
-      "unit": "מארז של כ-20 יח׳",
-      "kosher": "פרווה",
+      "unit": "מארז של כ- 18 יח'.",
+      "kosher": "חלבי",
       "availability": "out_of_stock",
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/maroc-cc18a777bb.jpg",
-      "url": "https://carmeldevries.co.il/#product-maroc"
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1788288904350-0cs4hh-9abe4c1782.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1788288904350-0cs4hh"
     }
   ],
   "links": {
