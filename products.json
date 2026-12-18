@@ -74,9 +74,7 @@
         }
       ]
     },
-    "closedDates": [
-      "2026-12-17"
-    ],
+    "closedDates": [],
     "fulfillment": {
       "pickup": {
         "available": true,
