@@ -142,7 +142,7 @@
       "id": "p-1788288904350-0cs4hh",
       "name": "חיתוכיות קורנפלקס שוקולד",
       "description": "חיתוכיות פריכות ומפנקות משילוב מושלם של קורנפלקס ושוקולד איכותי – קראנצ׳יות, עשירות וממכרות, בדיוק ליד הקפה או כפינוק מתוק בכל רגע. ✨",
-      "price": 45,
+      "price": 49,
       "currency": "ILS",
       "unit": "מארז של כ- 18 יח'.",
       "kosher": "חלבי",
@@ -211,6 +211,18 @@
       "url": "https://carmeldevries.co.il/#product-p-1787078664355-v3d49z"
     },
     {
+      "id": "p-1781016466770-or7dp2",
+      "name": "כדורי שוקולד סוכריות",
+      "description": "כדורי שוקלד עשירים בכל טוב, מצופים סוכריות צבעוניות.",
+      "price": 45,
+      "currency": "ILS",
+      "unit": "מארז של כ-11 יח'",
+      "kosher": "חלבי",
+      "availability": "in_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1781016466770-or7dp2-1726c713de.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1781016466770-or7dp2"
+    },
+    {
       "id": "p-1779604656941-9uocgy",
       "name": "אלפחורס",
       "description": "מארז אלפחורס בעבודת יד, עוגיות רכות ונימוחות במילוי ריבת חלב עשירה, מצופות קוקוס עדין.",
@@ -251,6 +263,20 @@
       "availability": "in_stock",
       "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1780435087102-p7v0ed-b73a562483.jpg",
       "url": "https://carmeldevries.co.il/#product-p-1780435087102-p7v0ed"
+    },
+    {
+      "id": "p-1780434999545-58bv1z",
+      "name": "עוגת גבינה בציפוי קרם פיסטוק",
+      "description": "עוגת גבינה קרה ומפנקת, עם קרם פיסטוק עדין, שברי שוקולד איכותי ונגיעות פיסטוק גרוס מושלם בכל ביס.",
+      "price": 69,
+      "currency": "ILS",
+      "listPrice": 89,
+      "onSale": true,
+      "unit": "קופסת קריסטל קוטר 16",
+      "kosher": "חלבי",
+      "availability": "in_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1780434999545-58bv1z-0d3bb5f04f.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1780434999545-58bv1z"
     },
     {
       "id": "p-1785395858188-y1i00u",
@@ -325,18 +351,16 @@
       "url": "https://carmeldevries.co.il/#product-rolled"
     },
     {
-      "id": "p-1780434999545-58bv1z",
-      "name": "עוגת גבינה בציפוי קרם פיסטוק",
-      "description": "עוגת גבינה קרה ומפנקת, עם קרם פיסטוק עדין, שברי שוקולד איכותי ונגיעות פיסטוק גרוס מושלם בכל ביס.",
-      "price": 69,
+      "id": "p-1790604719948-ld1gv3",
+      "name": "עוגת גבינה ביסקוויטים",
+      "description": "עוגת ביסקוויטים עשירה ומפנקת ,שכבות של ביסקוויטים וקרם עשיר, בציפוי שוקולד חלק ומפנק, וסוכריות צבעוניות שמוסיפות את הטאץ׳ המושלם.\nמוגשת באריזת קריסטל גבוהה ומרשימה.",
+      "price": 199,
       "currency": "ILS",
-      "listPrice": 89,
-      "onSale": true,
-      "unit": "קופסת קריסטל קוטר 16",
+      "unit": "קופסת קריסטל 20x20",
       "kosher": "חלבי",
       "availability": "out_of_stock",
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1780434999545-58bv1z-0d3bb5f04f.jpg",
-      "url": "https://carmeldevries.co.il/#product-p-1780434999545-58bv1z"
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1790604719948-ld1gv3-7410e04a06.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1790604719948-ld1gv3"
     }
   ],
   "links": {
