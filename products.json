@@ -187,6 +187,18 @@
       "url": "https://carmeldevries.co.il/#product-p-1781016873316-s1fivy"
     },
     {
+      "id": "tahini",
+      "name": "עוגיות טחינה קלאסיות",
+      "description": "מרקם נימוח שנמס בפה.",
+      "price": 59,
+      "currency": "ILS",
+      "unit": "מארז של כ- 23 יח'",
+      "kosher": "פרווה",
+      "availability": "in_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/tahini-0229a658f9.jpg",
+      "url": "https://carmeldevries.co.il/#product-tahini"
+    },
+    {
       "id": "p-1793828867445-2jeqnx",
       "name": "עוגת גבינה ביסקוויטים",
       "description": "עוגת ביסקוויטים מפנקת עם שכבות ביסקוויטים בשילוב קרם גבינה עשיר ועדין בציפוי גנאש שוקולד חלב, ומעליו סלסולי שוקולד לבן שמוסיפים את הטאץ' המתוק והמושלם.",
@@ -235,6 +247,30 @@
       "availability": "in_stock",
       "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1779604656941-9uocgy-43f6b252ab.jpg",
       "url": "https://carmeldevries.co.il/#product-p-1779604656941-9uocgy"
+    },
+    {
+      "id": "rolled",
+      "name": "מגולגלות במילויים",
+      "description": "בצק עדין במילוי עשיר וטעים, 2 טעמים לבחירה.",
+      "price": 65,
+      "currency": "ILS",
+      "listPrice": 75,
+      "onSale": true,
+      "unit": "מארז של כ-12 יח׳",
+      "kosher": "חלבי",
+      "availability": "in_stock",
+      "flavors": [
+        {
+          "name": "קינדר",
+          "availability": "out_of_stock"
+        },
+        {
+          "name": "נוטלה",
+          "availability": "in_stock"
+        }
+      ],
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/rolled-2b267fc5d0.jpg",
+      "url": "https://carmeldevries.co.il/#product-rolled"
     },
     {
       "id": "p-1780434838887-k7f5ia",
@@ -325,30 +361,6 @@
       "availability": "out_of_stock",
       "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1793620038880-11tdf9-dfa7bf7bee.jpg",
       "url": "https://carmeldevries.co.il/#product-p-1793620038880-11tdf9"
-    },
-    {
-      "id": "rolled",
-      "name": "מגולגלות במילויים",
-      "description": "בצק עדין במילוי עשיר וטעים, 2 טעמים לבחירה.",
-      "price": 65,
-      "currency": "ILS",
-      "listPrice": 75,
-      "onSale": true,
-      "unit": "מארז של כ-12 יח׳",
-      "kosher": "חלבי",
-      "availability": "out_of_stock",
-      "flavors": [
-        {
-          "name": "קינדר",
-          "availability": "out_of_stock"
-        },
-        {
-          "name": "נוטלה",
-          "availability": "out_of_stock"
-        }
-      ],
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/rolled-2b267fc5d0.jpg",
-      "url": "https://carmeldevries.co.il/#product-rolled"
     },
     {
       "id": "p-1790604719948-ld1gv3",
