@@ -29,8 +29,8 @@
   "ordering": {
     "acceptingOrders": true,
     "closedMessage": "",
-    "leadDays": 0,
-    "leadDaysNote": "אין דרישת הזמנה מראש.",
+    "leadDays": 1,
+    "leadDaysNote": "יש להזמין לפחות 1 ימים מראש (התאריך המבוקש חייב להיות לפחות 1 ימים מהיום).",
     "orderWindow": {
       "note": "שעות שבהן האתר מקבל הזמנות (לא שעות פתיחה לקהל — איסוף בתיאום מראש). יום 0 = ראשון.",
       "summary": "א׳–ה׳: כל היום · ו׳: 09:00–14:00 · שבת: סגור",
@@ -199,32 +199,6 @@
       "url": "https://carmeldevries.co.il/#product-p-1787078664355-v3d49z"
     },
     {
-      "id": "p-1781016466770-or7dp2",
-      "name": "כדורי שוקולד סוכריות",
-      "description": "כדורי שוקלד עשירים בכל טוב, מצופים סוכריות צבעוניות.",
-      "price": 45,
-      "currency": "ILS",
-      "unit": "מארז של כ-11 יח'",
-      "kosher": "חלבי",
-      "availability": "in_stock",
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1781016466770-or7dp2-1726c713de.jpg",
-      "url": "https://carmeldevries.co.il/#product-p-1781016466770-or7dp2"
-    },
-    {
-      "id": "p-1779604656941-9uocgy",
-      "name": "אלפחורס",
-      "description": "מארז אלפחורס בעבודת יד, עוגיות רכות ונימוחות במילוי ריבת חלב עשירה, מצופות קוקוס עדין.",
-      "price": 59,
-      "currency": "ILS",
-      "listPrice": 69,
-      "onSale": true,
-      "unit": "מארז של כ-15 יח'",
-      "kosher": "חלבי",
-      "availability": "in_stock",
-      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1779604656941-9uocgy-43f6b252ab.jpg",
-      "url": "https://carmeldevries.co.il/#product-p-1779604656941-9uocgy"
-    },
-    {
       "id": "p-1780434838887-k7f5ia",
       "name": "עוגת גבינה בציפוי קרם לוטוס",
       "description": "עוגת גבינה קרה ומפנקת, עם שברי שוקולד איכותי וציפוי לוטוס עשיר ומפנק שאי אפשר להפסיק ממנו.",
@@ -325,6 +299,32 @@
       "availability": "out_of_stock",
       "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1793620038880-11tdf9-dfa7bf7bee.jpg",
       "url": "https://carmeldevries.co.il/#product-p-1793620038880-11tdf9"
+    },
+    {
+      "id": "p-1781016466770-or7dp2",
+      "name": "כדורי שוקולד סוכריות",
+      "description": "כדורי שוקלד עשירים בכל טוב, מצופים סוכריות צבעוניות.",
+      "price": 45,
+      "currency": "ILS",
+      "unit": "מארז של כ-11 יח'",
+      "kosher": "חלבי",
+      "availability": "out_of_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1781016466770-or7dp2-1726c713de.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1781016466770-or7dp2"
+    },
+    {
+      "id": "p-1779604656941-9uocgy",
+      "name": "אלפחורס",
+      "description": "מארז אלפחורס בעבודת יד, עוגיות רכות ונימוחות במילוי ריבת חלב עשירה, מצופות קוקוס עדין.",
+      "price": 59,
+      "currency": "ILS",
+      "listPrice": 69,
+      "onSale": true,
+      "unit": "מארז של כ-15 יח'",
+      "kosher": "חלבי",
+      "availability": "out_of_stock",
+      "image": "https://kqp7xrcdaulgm1ep.public.blob.vercel-storage.com/catalog/p-1779604656941-9uocgy-43f6b252ab.jpg",
+      "url": "https://carmeldevries.co.il/#product-p-1779604656941-9uocgy"
     },
     {
       "id": "rolled",
